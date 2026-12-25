@@ -1,3 +1,4 @@
+import spaces
 import os
 import re
 import joblib
@@ -22,6 +23,7 @@ def preprocess_text(text: str) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
+@spaces.GPU(duration=5)
 def prediksi_sentimen(teks: str):
     if not teks or not teks.strip():
         return "⚠️ Silakan masukkan kalimat ulasan terlebih dahulu.", {}
